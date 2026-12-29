@@ -5,7 +5,8 @@ import { createStage } from './stage.js';
 import { createNameInk } from './ink.js';
 import { createIntro } from './intro.js';
 import { dockName, createClosing } from './scroll.js';
-import { revealAll } from './reveal.js';
+import { exposeLook, reveal } from './reveal.js';
+import { createOpener } from './open.js';
 
 const root = document.documentElement;
 const still = root.classList.contains('still');
@@ -40,22 +41,34 @@ window.addEventListener('resize', () => {
   resizing = requestAnimationFrame(() => { stage?.measure(); nameInk?.layout(); closing?.measure(); closing?.layout(); });
 });
 
+function playIntro() {
+  lenis?.stop();
+  // Nobody has to wait: the first try to scroll or press a key plays the rest at high speed.
+  const hurry = () => { intro.speed = 5; };
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) window.addEventListener(type, hurry, { once: true, passive: true });
+  intro.speed = 1;
+  intro.restart();
+}
 if (intro) {
   lenis?.stop();
   const pictures = [stage.picture.frame.querySelector('img'), ...stage.frames];
   await Promise.race([Promise.all(pictures.map((img) => img.decode().catch(() => {}))), new Promise((done) => setTimeout(done, 3500))]);
   root.classList.add('intro-ready');
   intro.onComplete = () => { lenis?.start(); };
-  // Nobody has to wait: the first try to scroll or press a key plays the rest at high speed.
-  const hurry = () => { intro.speed = 5; };
-  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) window.addEventListener(type, hurry, { once: true, passive: true });
-  intro.play();
+  playIntro();
 }
-if (!still) revealAll();
+if (!still) { exposeLook(); reveal(document); createOpener(lenis); }
 root.classList.add('is-ready');
 
-// The intro plays for people who arrive, not for those who come back from a project.
 document.addEventListener('click', (event) => {
   const link = event.target.closest?.('a[href]');
-  if (link && link.origin === location.origin) try { sessionStorage.setItem('francis-inside', '1'); } catch { /* no storage, then the intro simply plays */ }
+  if (!link || link.origin !== location.origin || event.defaultPrevented) return;
+  // On the home page the name leads back to the top. At the very top it plays the intro again.
+  if (stage && lenis && link.href === location.href.split('#')[0] && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+    event.preventDefault();
+    if (window.scrollY > 0) lenis.scrollTo(0); else if (intro) playIntro();
+    return;
+  }
+  // The intro plays for people who arrive, not for those who come back from another page.
+  try { sessionStorage.setItem('francis-inside', '1'); } catch { /* no storage, then the intro simply plays */ }
 });

@@ -28,11 +28,20 @@ export const photoStyle = Object.create(null);
 for (const key of Object.keys(values)) Object.defineProperty(photoStyle, key, { enumerable: true, get: () => values[key], set: (v) => { values[key] = v; live.forEach((photo) => photo.redraw()); } });
 
 const position = (img) => getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+/** The real width of the file on screen. With `srcset` the browser reports the width it is shown at instead. */
+const fileWidth = (img) => {
+  const file = img.srcset.split(',').map((part) => part.trim().split(/\s+/)).find(([url]) => new URL(url, document.baseURI).href === img.currentSrc);
+  return file ? parseInt(file[1]) : img.naturalWidth;
+};
 
-export function createPhoto(box) {
+const photos = new WeakMap();
+/** The photo that already lives in this box. */
+export const photoIn = (box) => photos.get(box);
+
+/** `rest` is how much colour the photo has at rest. Left out, the page decides (--photo-rest in the tokens). */
+export function createPhoto(box, rest = 1 - (parseFloat(getComputedStyle(box).getPropertyValue('--photo-rest')) || 0)) {
   const img = box.querySelector('img');
-  const restColour = 1 - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--photo-rest')) || 0);
-  let progress = 1, colour = 0, origin = [0.5, 0.5], tool = null, frame = null;
+  let progress = 1, colour = 0, origin = [0.5, 0.5], tool = null, frame = null, leaving;
 
   function open() {
     tool = borrow();
@@ -40,31 +49,35 @@ export function createPhoto(box) {
     live.add(photo);
     const width = box.offsetWidth, height = box.offsetHeight, w = img.naturalWidth, h = img.naturalHeight, scale = Math.max(width / w, height / h);
     const cover = [width / (w * scale), height / (h * scale)], [px, py] = position(img);
-    const ratio = Math.min(pixelRatio(), Math.max(1, w / width));
+    const ratio = Math.min(pixelRatio(), Math.max(1, fileWidth(img) / (w * scale))); // as sharp as the photo itself
     frame = { size: [width, height], ratio, cover, shift: [(1 - cover[0]) * (px - 0.5), (1 - cover[1]) * (py - 0.5)] };
     tool.size(width, height, ratio);
     tool.use('photo', PHOTO); tool.image(0, img);
     Object.assign(tool.canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none' });
+    box.append(tool.canvas);
     return true;
   }
   function close() { if (tool) { tool.release(); tool = null; live.delete(photo); } }
+  /** The canvas leaves two frames later, when the real picture below it is surely painted. Otherwise Safari may blink. */
+  function leave() { leaving = requestAnimationFrame(() => { leaving = requestAnimationFrame(close); }); }
   function draw() {
     const resting = progress >= 1 && (colour <= 0 || colour >= 1);
-    // At rest the real picture takes over; its own CSS filter keeps the same look.
+    cancelAnimationFrame(leaving);
+    // The real picture is always there, below the canvas or alone. Its own CSS filter gives it the same look.
     box.classList.toggle('is-colour', colour > 0.5);
-    if (resting || !img.naturalWidth) { img.style.visibility = ''; close(); return; }
-    if (progress <= 0) { img.style.visibility = 'hidden'; close(); return; }
-    const fresh = !tool;
-    if (!tool && !open()) { img.style.visibility = ''; return; }
-    tool.draw({ image: 0, ...frame, origin, ...values, progress, colour, restColour });
-    if (fresh) { box.append(tool.canvas); img.style.visibility = 'hidden'; }
+    img.style.visibility = progress < 1 && (progress <= 0 || img.naturalWidth) ? 'hidden' : '';
+    if (progress <= 0 || !img.naturalWidth) { close(); return; }
+    if (!tool && (resting || !open())) { img.style.visibility = ''; return; }
+    tool.draw({ image: 0, ...frame, origin, ...values, progress, colour, restColour: rest });
+    if (resting) leave();
   }
   const photo = {
     img,
-    get progress() { return progress; }, set progress(v) { progress = v; draw(); },
-    get colour() { return colour; }, set colour(v) { colour = v; draw(); },
-    from(x, y) { origin = [x, y]; },
+    get progress() { return progress; }, set progress(v) { if (v !== progress) { progress = v; draw(); } },
+    get colour() { return colour; }, set colour(v) { if (v !== colour) { colour = v; draw(); } },
+    get origin() { return origin; }, set origin(v) { origin = v; },
     redraw() { if (tool) draw(); },
   };
+  photos.set(box, photo);
   return photo;
 }

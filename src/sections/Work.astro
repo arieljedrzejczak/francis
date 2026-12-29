@@ -10,7 +10,7 @@ const alone = narrow.length % 2 ? narrow.at(-1) : null; // on phones the last si
   <ul class="grid work__grid">
     {projects.map((project) => (
       <li class:list={['card', project.wide && 'card--wide', project === alone && 'card--alone']} data-card>
-        <a href={`/work/${project.slug}/`} class="card__link">
+        <a href={`/work/${project.slug}/`} class="card__link" data-open>
           <div class="card__photo" data-photo>
             <Photo name={project.image} alt={project.alt} sizes={project.wide ? '(max-width: 767px) 100vw, 66vw' : `(max-width: 767px) ${project === alone ? '100vw' : '50vw'}, 33vw`} />
           </div>

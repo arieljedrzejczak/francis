@@ -13,9 +13,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--surface-1); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 html, body { overflow-x: clip; }
+html { scrollbar-gutter: stable; } /* the page keeps its width when the scrollbar comes and goes */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: clip; }
+html.lenis-stopped { overflow: clip; }
 body { margin: 0; background: var(--surface-1); color: var(--ink-1); font-family: var(--font-body); font-weight: var(--weight-default); }
 img, svg, canvas { display: block; }
 a { color: inherit; text-decoration: none; }
@@ -43,10 +44,19 @@ body, .small { font-size: var(--small-size); line-height: var(--small-height); l
 /* A picture that opens from the dot is moved from its top left corner. */
 [data-window] { transform-origin: 0 0; }
 
+/* A project that opens over the page (scripts/open.js). The menu stays, and it is always black on white there. */
+.sheet { position: fixed; inset: 0; z-index: 8; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
+.sheet::-webkit-scrollbar { display: none; }
+.sheet.is-moving { overflow: hidden; }
+.sheet [data-photo] { transform-origin: 0 0; }
+.has-sheet .closing { z-index: auto; }
+.has-sheet :is(.bar, .name) { mix-blend-mode: normal; color: var(--ink-1); }
+
 /* Before the scripts are ready ------------------------------------------------ */
 .js.has-intro:not(.intro-ready) :is(.name, .bar, .hero__frame) { visibility: hidden; }
 .js:not(.still) :is([data-photo] img, [data-ink]):not(.is-ready *) { visibility: hidden; }
 /* Photos rest in black and white and turn to colour under the pointer. */
 [data-photo] img { filter: grayscale(var(--photo-rest)); }
-[data-photo].is-colour img, [data-photo="colour"] img { filter: none; }
+[data-photo="colour"] { --photo-rest: 0; }
+[data-photo].is-colour img { filter: none; }
 @media (hover: hover) { html:is(.still, :not(.js)) a:hover [data-photo] img { filter: none; } }

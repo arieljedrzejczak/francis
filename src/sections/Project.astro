@@ -5,7 +5,7 @@ const { project } = Astro.props;
 ---
 <article class="project">
   <div class="grid">
-    <div class="text project__text">
+    <div class="text project__text" data-follows>
       <h1 data-ink>{project.name}</h1>
       <p data-ink>{project.text}</p>
     </div>

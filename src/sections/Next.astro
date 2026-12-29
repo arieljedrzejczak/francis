@@ -1,22 +1,20 @@
 ---
 // The next project, set like the name on the home page. Its photo waits in the dot.
-import { getImage } from 'astro:assets';
+import Photo from '../components/Photo.astro';
 import Wordmark from '../components/Wordmark.astro';
-import { photo } from '../lib/content';
 import { wordmark } from '../lib/wordmark';
 const { project } = Astro.props;
 const { width, height, dot } = wordmark(project.name);
-const picture = await getImage({ src: photo(project.image), width: 440, height: 380, fit: 'cover', format: 'webp', quality: 70 });
 const part = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`;
 ---
-<nav class="next section" aria-label="Next project">
-  <a class="next__link" href={`/work/${project.slug}/`}>
+<nav class="next section" aria-label="Next project" data-follows>
+  <a class="next__link" href={`/work/${project.slug}/`} data-open>
     <span class="grid"><span class="next__label">Next project</span></span>
-    <span class="next__name">
+    <span class="next__name" data-cue>
       <span class="next__mark">
         <Wordmark name={project.name} />
         <span class="next__dot" data-photo style={`left:${part(dot.x, width)};top:${part(dot.y, height)};width:${part(dot.width, width)};height:${part(dot.height, height)}`}>
-          <img src={picture.src} width="440" height="380" alt="" loading="lazy" />
+          <Photo name={project.image} alt="" sizes="10vw" />
         </span>
       </span>
       <span class="sr-only">{project.name}</span>

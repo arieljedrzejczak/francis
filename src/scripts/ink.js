@@ -52,7 +52,9 @@ function createInk({ host, paint, hide }) {
       Object.assign(tool.canvas.style, { position: 'absolute', left: `${box.x}px`, top: `${box.y}px`, width: `${box.width}px`, height: `${box.height}px`, maxWidth: 'none', pointerEvents: 'none' });
       tool.size(box.width, box.height, ratio);
       tool.use('ink', INK); tool.image(0, painted.letters.canvas); tool.image(1, painted.order.canvas);
-      host.append(tool.canvas); hide(true);
+      host.append(tool.canvas);
+      // Played backwards, the real letters stay for one more frame, until the canvas has surely appeared.
+      if (progress > 0.5) requestAnimationFrame(() => tool && hide(true)); else hide(true);
     }
     tool.draw({ image: 0, order: 1, size: [box.width, box.height], ratio: pixelRatio(), ...look, ...values, progress });
   }

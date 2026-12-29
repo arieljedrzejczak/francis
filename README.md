@@ -5,6 +5,7 @@ Working prototype of a minimalist portfolio template. Built with [Astro](https:/
 
 The page opens with a small picture that turns out to be the dot in the name. The name develops around it,
 rises to the top and becomes the masthead, and the picture opens below. The last screen plays it backwards.
+A click on a project sends its photo to its place on the project page, and Back sends it home again.
 
 ## Run it
 
@@ -22,7 +23,9 @@ Node 22.12 or newer.
 
 - The timeline at the bottom shows every step of the intro. Drag a bar to move it, drag its end to make it
   longer, press space to play.
-- The folder icon switches between timelines: *Hero intro*, *Name docks*, *Closing*, *Contact*.
+- The folder icon switches between timelines: *Hero intro*, *Name docks*, *Closing*, *Contact*, *Project opens*
+  (open a project first, then play it).
+- A click on the name at the very top of the page plays the intro again.
 - The sliders called *Dot*, *Ink*, *Pace* and *Photo* change the look and the speed of everything that develops.
 - **Save** writes the new numbers straight into the files in `src/scripts/`.
 
@@ -46,6 +49,8 @@ both edges. The first *i* or *j* lends its dot. A name without one gets a full s
 - `src/scripts/ink.js` and `photo.js` let text and photos develop like a print in a darkroom (small WebGL
   shaders, no library). At the end the real text and the real images take over.
 - `src/scripts/scroll.js` is everything that follows the scroll, `reveal.js` everything that plays once.
+- `src/scripts/open.js` opens a project over the page without loading it again. The project pages are normal
+  pages too: a link, a new tab or a reload simply opens them.
 - With reduced motion, or without JavaScript, the page simply stands there, finished.
 
 ## Licences
