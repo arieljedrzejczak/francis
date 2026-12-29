@@ -16,6 +16,10 @@ await Promise.race([document.fonts.ready, new Promise((done) => setTimeout(done,
 
 const stage = document.querySelector('[data-name]') ? createStage() : null; // only the home page has the giant name
 stage?.measure();
+
+// The intro is created first, so it is also the first timeline in the editor. It waits for its pictures below.
+const nameInk = withIntro ? createNameInk(stage.mover) : null;
+const intro = withIntro ? createIntro(stage, nameInk) : null;
 if (stage) dockName(stage);
 const closing = still ? null : createClosing();
 closing?.measure();
@@ -31,20 +35,20 @@ if (!still) {
 }
 
 let resizing;
-window.addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { stage?.measure(); closing?.measure(); closing?.layout(); }); });
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(resizing);
+  resizing = requestAnimationFrame(() => { stage?.measure(); nameInk?.layout(); closing?.measure(); closing?.layout(); });
+});
 
-if (withIntro) {
+if (intro) {
   lenis?.stop();
-  const ink = createNameInk(stage.mover);
   const pictures = [stage.picture.frame.querySelector('img'), ...stage.frames];
   await Promise.race([Promise.all(pictures.map((img) => img.decode().catch(() => {}))), new Promise((done) => setTimeout(done, 3500))]);
-  const intro = createIntro(stage, ink);
   root.classList.add('intro-ready');
   intro.onComplete = () => { lenis?.start(); };
   // Nobody has to wait: the first try to scroll or press a key plays the rest at high speed.
   const hurry = () => { intro.speed = 5; };
   for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) window.addEventListener(type, hurry, { once: true, passive: true });
-  window.addEventListener('resize', () => ink.layout());
   intro.play();
 }
 if (!still) revealAll();

@@ -43,9 +43,8 @@ const { title = site.title, description = site.description, home = false } = Ast
     <slot />
     <script>
       // One script, in this order: the editor has to be there before the first animation is created.
-      const tools = import.meta.env.DEV ? await import('@animatorkit/editor') : null;
+      if (import.meta.env.DEV) await import('@animatorkit/editor');
       await import('../scripts/main.js');
-      if (tools && document.querySelector('.has-intro')) tools.editor.select('Dot grows'); // opens the intro first
     </script>
   </body>
 </html>

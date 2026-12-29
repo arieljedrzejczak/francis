@@ -1,17 +1,17 @@
 // Everything that follows the scroll: the name that docks into the small line, and the last screen.
-import { animate, createTimeline, onScroll, stagger } from 'animejs';
+import { createTimeline, onScroll, stagger } from 'animejs';
 import { createTextInk } from './ink.js';
 import { createPictureWindow } from './picture-window.js';
 
 /** The name shrinks into the line below it, at the pace of the page. */
 export function dockName(stage) {
-  return animate(stage, {
+  const name = createTimeline({
     id: 'Name docks',
-    dock: { from: 0, to: 1 },
-    duration: 1000,
-    ease: 'linear',
+    defaults: { ease: 'linear' },
     autoplay: onScroll({ id: 'Name docks scroll', target: '[data-name-space]', enter: 'start start', leave: 'start end', sync: true }),
   });
+  name.add(stage, { id: 'Name shrinks', dock: { from: 0, to: 1 }, duration: 1000 }, 0);
+  return name;
 }
 
 /** The last screen: the picture closes and becomes the dot over the "i". */
