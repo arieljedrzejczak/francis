@@ -5,5 +5,5 @@ import { photo } from '../lib/content';
 const { name, alt, sizes, eager = false, widths = [480, 768, 1080, 1440, 1920, 2496], class: className } = Astro.props;
 const source = photo(name);
 ---
-<Image src={source} alt={alt} widths={widths.filter((w: number) => w <= source.width)} sizes={sizes} format="webp" quality={82}
+<Image src={source} alt={alt} widths={widths.filter((w: number) => w <= source.width)} sizes={sizes} format="webp" quality={88}
   loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" class={className} />

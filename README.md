@@ -38,6 +38,7 @@ Node 22.12 or newer.
 | Projects | `src/content/projects.json`, photos in `src/assets/photos/` |
 | Colours, sizes, gaps | `src/styles/tokens.css` |
 | Photos at rest in colour instead of black and white | `--photo-rest: 0` in `src/styles/tokens.css` |
+| More or less film grain on the photos | `--photo-grain` in `src/styles/tokens.css`, 0 = none |
 
 Type any name in `site.json`: the big letters are drawn from the font when the site is built and always touch
 both edges. The first *i* or *j* lends its dot. A name without one gets a full stop, and the picture opens from there.

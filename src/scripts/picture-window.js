@@ -24,7 +24,9 @@ export function createPictureWindow(frame) {
     },
     /** `dot` is where the dot is right now, in px from the top left corner of the frame. */
     draw(dot, wide, tall) {
-      if (wide >= 1 && tall >= 1) { frame.style.transform = frame.style.clipPath = ''; return; }
+      const open = wide >= 1 && tall >= 1;
+      frame.classList.toggle('is-moving', !open);
+      if (open) { frame.style.transform = frame.style.clipPath = ''; return; }
       const left = lerp(dot.x, 0, wide), right = lerp(dot.x + dot.width, W, wide);
       let top = lerp(dot.y, 0, tall), bottom = lerp(dot.y + dot.height, H, tall);
       // Where the middle of the face is inside the opening.

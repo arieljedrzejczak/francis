@@ -13,6 +13,7 @@
   --weight-default: 500;
 
   --photo-rest: 1;      /* photos at rest: 1 = black and white, 0 = colour */
+  --photo-grain: 0.16;  /* film grain on every photo: 0 = none */
 }
 
 /* Fluid scale --------------------------------------------------------------

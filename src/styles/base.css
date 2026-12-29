@@ -41,6 +41,17 @@ body, .small { font-size: var(--small-size); line-height: var(--small-height); l
 }
 .section { padding-block: var(--section); }
 
+/* Every photo is a print: white paper below it and a little film grain on top. */
+[data-photo] { background: var(--surface-1); }
+:is([data-photo], [data-window]) { isolation: isolate; }
+:is([data-photo], [data-window])::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: url('../assets/grain.png') 0 0 / 256px; mix-blend-mode: overlay; opacity: calc(var(--photo-grain) * 0.6); transition: opacity var(--duration-slow) var(--ease-out);
+}
+@media (min-resolution: 1.5dppx) { :is([data-photo], [data-window])::after { background-size: 128px; opacity: var(--photo-grain); } } /* finer on sharp screens */
+/* A photo that travels has no grain, which keeps the movement light. The grain settles when the photo has arrived. */
+[data-window].is-moving::after, .sheet.is-moving [data-photo]::after { opacity: 0; transition-duration: var(--duration-fast); }
+
 /* A picture that opens from the dot is moved from its top left corner. */
 [data-window] { transform-origin: 0 0; }
 
