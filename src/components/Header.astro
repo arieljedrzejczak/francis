@@ -1,0 +1,44 @@
+---
+// The giant name, and the one line of text below it. While you scroll, the name shrinks into that line.
+import Wordmark from './Wordmark.astro';
+import { getSite } from '../lib/content';
+const site = getSite();
+---
+<a class="name" href="/" aria-label={`${site.name}, home`} data-name>
+  <span class="name__mark" data-name-mark><Wordmark name={site.name} /></span>
+</a>
+<div class="name-space" data-name-space aria-hidden="true"></div>
+<header class="bar" data-bar>
+  <div class="grid">
+    <p class="bar__role" data-bar-item>{site.role}</p>
+    <nav class="bar__menu" aria-label="Main">
+      {site.menu.map((item) => <a class="link" href={item.href} data-bar-item>{item.label}</a>)}
+    </nav>
+    <a class="bar__mail link" href={`mailto:${site.email}`} data-bar-item>{site.email}</a>
+  </div>
+</header>
+
+<style is:global>
+  /* The name rests at the top edge of the page, as wide as the page itself. */
+  .name, .name-space { width: 100%; max-width: var(--page-max); margin-inline: auto; padding: var(--page-padding) var(--page-padding) 0; }
+  .name { position: absolute; inset: 0 0 auto; z-index: 20; color: var(--ink-over); mix-blend-mode: difference; pointer-events: none; }
+  .js .name { position: fixed; }
+  .name__mark { position: relative; display: block; transform-origin: 0 0; pointer-events: auto; }
+  .name-space::before { content: ''; display: block; aspect-ratio: var(--name-ratio); }
+
+  /* The cap height of the small line sits exactly on the page margin once it sticks. */
+  .bar { position: sticky; z-index: 20; padding-block: var(--gap-03) var(--gap-02); color: var(--ink-over); mix-blend-mode: difference; pointer-events: none; }
+  .bar { top: calc(var(--page-padding) - 0.36 * var(--small-size) - var(--gap-03)); }
+  .bar .grid { align-items: baseline; }
+  .bar a, .bar p { pointer-events: auto; white-space: nowrap; }
+  .bar__role { grid-column: 5 / span 4; }
+  .bar__menu { grid-column: 9 / span 2; display: flex; gap: var(--gap-04); }
+  .bar__mail { grid-column: 11 / span 2; justify-self: end; }
+
+  @media (max-width: 767px) {
+    .bar .grid { display: flex; justify-content: space-between; }
+    .bar__role { margin-inline-start: 4.25rem; }
+    .bar__menu { gap: var(--gap-03); }
+    .bar__mail { display: none; }
+  }
+</style>

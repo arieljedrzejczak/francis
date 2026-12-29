@@ -1,0 +1,14 @@
+{
+  "portrait": { "image": "francis", "alt": "Francis looks into the camera with a small smile, short dark hair, heavy knitted sweater.", "focus": { "x": 0.505, "y": 0.405, "height": 0.5 } },
+  "statement": "I design identities, magazines and websites, mostly for people who make things with their hands.",
+  "about": {
+    "image": "studio",
+    "alt": "Francis sits barefoot on the studio floor and reads a large sheet of paper, more sheets all around.",
+    "text": "I work alone, in one white room in Lisbon. You talk to me, I do the work, and nobody sits in between. When a project needs more hands, I call friends who are better than me at film, code or type.",
+    "notes": [
+      "I take on four projects a year and give each one three months. That is usually enough to find the idea, draw it properly and see it printed.",
+      "The next free place is in spring. Small budgets are fine, unclear ones are not."
+    ]
+  },
+  "contact": { "text": "Tell me what you are making." }
+}

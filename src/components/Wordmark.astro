@@ -1,0 +1,14 @@
+---
+// The name as shapes: every letter without its dot, and the dot on its own.
+import { wordmark } from '../lib/wordmark';
+const { name } = Astro.props;
+const mark = wordmark(name);
+---
+<svg class="wordmark" viewBox={`0 0 ${mark.width} ${mark.height}`} fill="currentColor" aria-hidden="true"
+  data-wordmark data-em={mark.size} data-baseline={mark.baseline} style={`aspect-ratio: ${mark.width} / ${mark.height}`}>
+  {mark.letters.map((letter) => <path data-letter d={letter.d} />)}
+  <path data-dot d={mark.dot.d} data-x={mark.dot.x} data-y={mark.dot.y} data-width={mark.dot.width} data-height={mark.dot.height} />
+</svg>
+<style is:global>
+  .wordmark { display: block; width: 100%; height: auto; overflow: visible; }
+</style>

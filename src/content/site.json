@@ -1,0 +1,17 @@
+{
+  "name": "Francis",
+  "role": "Designer in Lisbon",
+  "title": "Francis, designer in Lisbon",
+  "description": "Francis designs identities, magazines and websites, mostly for people who make things with their hands.",
+  "email": "hello@francis.studio",
+  "menu": [
+    { "label": "Work", "href": "/#work" },
+    { "label": "About", "href": "/#about" },
+    { "label": "Contact", "href": "/#contact" }
+  ],
+  "social": [
+    { "label": "Instagram", "href": "https://www.instagram.com/" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/" },
+    { "label": "Are.na", "href": "https://www.are.na/" }
+  ]
+}

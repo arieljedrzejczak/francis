@@ -1,0 +1,63 @@
+/* =========================================================================
+   Francis tokens
+   Every colour, size, gap and duration lives here. Sections never write
+   their own hex, px or rem.
+   ========================================================================= */
+
+/* 👉 Your brand (modify) --------------------------------------------------- */
+:root {
+  --light-1: #ffffff;   /* the page: photographic paper */
+  --dark-1: #0a0a0a;    /* the ink: text and the last screen */
+
+  --font-body: 'Overused Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --weight-default: 500;
+
+  --photo-rest: 1;      /* photos at rest: 1 = black and white, 0 = colour */
+}
+
+/* Fluid scale --------------------------------------------------------------
+   1 rem = 16px at the ideal width of each range and scales inside it:
+   desktop 1440 (992 to 1680, then stops), tablet 834, phone 390. */
+:root { --size-ideal: 1440; --size-min: 992px; --size-max: 1680px; }
+@media (max-width: 991px) { :root { --size-ideal: 834; --size-min: 768px; --size-max: 991px; } }
+@media (max-width: 767px) { :root { --size-ideal: 390; --size-min: 320px; --size-max: 767px; } }
+html { font-size: calc(clamp(var(--size-min), 100vw, var(--size-max)) / var(--size-ideal) * 16); }
+
+/* Theme -------------------------------------------------------------------- */
+:root, .light { --surface-1: var(--light-1); --ink-1: var(--dark-1); }
+.inverted { --surface-1: var(--dark-1); --ink-1: var(--light-1); }
+:root, .light, .inverted { --ink-2: color-mix(in srgb, var(--ink-1) 58%, var(--surface-1)); }
+/* The name and the menu lie on top of everything and turn themselves light or dark.
+   On white this colour comes out as --dark-1, on black as almost white. */
+:root { --ink-over: #f5f5f5; }
+
+/* Type: three sizes and the name --------------------------------------------- */
+:root {
+  --title-size: 4.75rem;  --title-height: 0.98; --title-letter: -0.043em;
+  --text-size: 2.25rem;   --text-height: 1.1;   --text-letter: -0.03em;
+  --small-size: 1rem;     --small-height: 1.25; --small-letter: -0.012em;
+}
+@media (max-width: 991px) {
+  :root { --title-size: 3.5rem; --text-size: 1.875rem; }
+}
+@media (max-width: 767px) {
+  :root { --title-size: 2.5rem; --title-height: 1; --title-letter: -0.04em; --text-size: 1.5rem; --text-height: 1.14; --text-letter: -0.025em; --small-size: 0.9375rem; }
+}
+
+/* Spacing: gap 01 to 13 = 4 8 12 16 20 24 32 48 64 80 120 160 240 px -------- */
+:root {
+  --gap-01: 0.25rem; --gap-02: 0.5rem; --gap-03: 0.75rem; --gap-04: 1rem; --gap-05: 1.25rem; --gap-06: 1.5rem;
+  --gap-07: 2rem; --gap-08: 3rem; --gap-09: 4rem; --gap-10: 5rem; --gap-11: 7.5rem; --gap-12: 10rem; --gap-13: 15rem;
+  --page-padding: var(--gap-03);
+  --page-gap: var(--gap-03);
+  --page-max: 2160px;
+  --section: var(--gap-12);
+}
+@media (max-width: 767px) { :root { --section: var(--gap-11); } }
+
+/* Motion -------------------------------------------------------------------- */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.35s;
+  --duration-slow: 0.9s;
+}

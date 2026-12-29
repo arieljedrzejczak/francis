@@ -1,0 +1,42 @@
+---
+// Wide projects take two thirds of the page, the others one third. Photos rest in black and white.
+import Photo from '../components/Photo.astro';
+import { getProjects } from '../lib/content';
+const projects = getProjects();
+const narrow = projects.filter((p) => !p.wide);
+const alone = narrow.length % 2 ? narrow.at(-1) : null; // on phones the last single photo gets the full width
+---
+<section class="work" id="work" aria-label="Work">
+  <ul class="grid work__grid">
+    {projects.map((project) => (
+      <li class:list={['card', project.wide && 'card--wide', project === alone && 'card--alone']} data-card>
+        <a href={`/work/${project.slug}/`} class="card__link">
+          <div class="card__photo" data-photo>
+            <Photo name={project.image} alt={project.alt} sizes={project.wide ? '(max-width: 767px) 100vw, 66vw' : `(max-width: 767px) ${project === alone ? '100vw' : '50vw'}, 33vw`} />
+          </div>
+          <p class="card__text"><span>{project.name}</span> <span class="quiet">{project.kind}</span></p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style is:global>
+  .work { scroll-margin-top: var(--gap-08); }
+  .work__grid { row-gap: var(--gap-09); }
+  .card { grid-column: span 4; }
+  .card--wide { grid-column: span 8; }
+  .card__link { display: grid; grid-template-rows: 1fr auto; row-gap: var(--gap-03); height: 100%; }
+  .card__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; min-height: 0; }
+  .card--wide .card__photo { aspect-ratio: 3 / 2; }
+  /* Next to a wide photo the narrow one takes its height. */
+  .card--wide + .card:not(.card--wide) .card__photo, .card:not(.card--wide):has(+ .card--wide) .card__photo { aspect-ratio: auto; height: 100%; }
+  .card__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card__text { display: flex; justify-content: space-between; gap: var(--gap-03); }
+  @media (max-width: 767px) {
+    .work__grid { row-gap: var(--gap-07); }
+    .card { grid-column: span 6; }
+    .card--wide, .card--alone { grid-column: 1 / -1; }
+    .card .card__photo { aspect-ratio: 4 / 5 !important; height: auto !important; }
+    .card--wide .card__photo { aspect-ratio: 3 / 2 !important; }
+  }
+</style>

@@ -1,0 +1,26 @@
+{
+  "name": "francis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototype of a minimalist portfolio template, built with Astro and Anime.js.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "editor": "animejs-editor serve"
+  },
+  "dependencies": {
+    "animejs": "^5.1.0",
+    "astro": "^7.5.4",
+    "fontkit": "^3.1.1",
+    "lenis": "^1.3.32",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@animatorkit/editor": "^1.2.0"
+  }
+}

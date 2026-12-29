@@ -1,0 +1,35 @@
+---
+// The page ends the way it began, backwards: the picture shrinks and becomes the dot over the "i" again.
+import Photo from '../components/Photo.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { getHome, getSite } from '../lib/content';
+const site = getSite();
+const { portrait, contact } = getHome();
+---
+<footer class="closing inverted" id="contact" aria-label="Contact" data-closing>
+  <div class="closing__screen">
+    <div class="closing__frame" data-window data-focus={JSON.stringify(portrait.focus)}><Photo name={portrait.image} alt="" sizes="100vw" /></div>
+    <div class="closing__name" data-closing-name><Wordmark name={site.name} /></div>
+    <div class="grid closing__text">
+      <div class="title">
+        <p data-ink>{contact.text}</p>
+        <a class="link closing__mail" href={`mailto:${site.email}`} data-ink>{site.email}</a>
+      </div>
+      <ul class="closing__social">{site.social.map((s) => <li><a class="link" href={s.href} rel="noopener">{s.label}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>
+<style is:global>
+  .closing { position: relative; height: 100svh; background: var(--surface-1); color: var(--ink-1); }
+  .js:not(.still) .closing { height: 260svh; }
+  .closing__screen { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--surface-1); }
+  .closing__frame { display: none; position: absolute; inset: 0; }
+  .js:not(.still) .closing__frame { display: block; }
+  .closing__mail { display: inline-block; }
+  .closing__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+  .closing__name { position: absolute; inset: auto 0 var(--page-padding); width: 100%; max-width: var(--page-max); margin-inline: auto; padding-inline: var(--page-padding); color: var(--ink-over); mix-blend-mode: difference; pointer-events: none; }
+  .closing__text { position: relative; padding-top: var(--gap-11); align-content: start; row-gap: var(--gap-07); }
+  .closing__text .title { grid-column: 5 / -1; }
+  .closing__social { grid-column: 5 / -1; display: flex; gap: var(--gap-04); }
+  @media (max-width: 767px) { .closing__text .title, .closing__social { grid-column: 1 / -1; } }
+</style>

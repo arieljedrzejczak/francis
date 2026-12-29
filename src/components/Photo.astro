@@ -1,0 +1,9 @@
+---
+// One photo in every size a screen may need. `sizes` says how wide it is shown.
+import { Image } from 'astro:assets';
+import { photo } from '../lib/content';
+const { name, alt, sizes, eager = false, widths = [480, 768, 1080, 1440, 1920, 2496], class: className } = Astro.props;
+const source = photo(name);
+---
+<Image src={source} alt={alt} widths={widths.filter((w: number) => w <= source.width)} sizes={sizes} format="webp" quality={82}
+  loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" class={className} />

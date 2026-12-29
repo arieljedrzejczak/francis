@@ -1,0 +1,10 @@
+---
+import { getHome } from '../lib/content';
+---
+<section class="statement section">
+  <div class="grid"><h1 class="title statement__text" data-ink>{getHome().statement}</h1></div>
+</section>
+<style is:global>
+  .statement__text { grid-column: 5 / -1; }
+  @media (max-width: 767px) { .statement__text { grid-column: 1 / -1; } }
+</style>

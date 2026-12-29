@@ -1,0 +1,43 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import { getSite } from '../lib/content';
+import { wordmark } from '../lib/wordmark';
+const site = getSite();
+const mark = wordmark(site.name);
+// The height of the giant name is known before anything loads, so nothing on the page ever jumps.
+const nameSize = `--name-ratio: ${mark.width} / ${mark.height}; --name-height: calc((min(100vw, var(--page-max)) - 2 * var(--page-padding)) * ${(mark.height / mark.width).toFixed(5)})`;
+const { title = site.title, description = site.description, intro = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en" class:list={[intro && 'has-intro']} style={nameSize}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overused-grotesk/overused-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Before the first paint: is there going to be motion at all, and does this visit start with the intro?
+      (function (root) {
+        root.classList.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('still'); root.classList.remove('has-intro'); }
+        if (location.hash && location.hash !== '#timeline') root.classList.remove('has-intro');
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <script>
+      // One script, in this order: the editor has to be there before the first animation is created.
+      if (import.meta.env.DEV) await import('@animatorkit/editor');
+      await import('../scripts/main.js');
+    </script>
+  </body>
+</html>
