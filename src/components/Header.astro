@@ -38,6 +38,10 @@ const site = getSite();
   /* The cap height of the small line sits exactly on the page margin once it sticks. */
   .bar { position: sticky; z-index: 20; padding-block: var(--gap-03) var(--gap-02); color: var(--ink-over); mix-blend-mode: difference; pointer-events: none; }
   .bar { top: calc(var(--page-padding) - 0.36 * var(--small-size) - var(--gap-03)); }
+  /* On whole pixels the browser paints these words exactly on the baseline of the name. */
+  @supports (top: round(1.5px, 1px)) {
+    .bar { top: round(calc(var(--page-padding) - 0.36 * var(--small-size) - var(--gap-03)), 1px); padding-block-start: round(var(--gap-03), 1px); }
+  }
   .bar--top { position: fixed; inset-inline: 0; }
   .bar .grid { position: relative; align-items: baseline; }
   .bar a, .bar p { pointer-events: auto; white-space: nowrap; }

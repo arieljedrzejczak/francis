@@ -21,8 +21,14 @@ export function createStage() {
     const width = mover.offsetWidth, scale = width / W, height = H * scale;
     const d = { x: unit.x * scale, y: unit.y * scale, width: unit.width * scale, height: unit.height * scale };
     d.cx = d.x + d.width / 2; d.cy = d.y + d.height / 2;
-    const giant = +mark.dataset.em * scale, small = parseFloat(getComputedStyle(bar).fontSize);
-    g = { left, top, width, height, dot: d, vw: document.documentElement.clientWidth, vh: window.innerHeight, docked: small / giant };
+    const giant = +mark.dataset.em * scale, small = parseFloat(getComputedStyle(bar).fontSize), docked = small / giant;
+    // In the small line the name stands on the same baseline as the words next to it, on a whole pixel of the screen.
+    const probe = Object.assign(document.createElement('span'), { style: 'display: inline-block' });
+    bar.querySelector('[data-bar-item]').append(probe);
+    const line = parseFloat(getComputedStyle(bar).top) + probe.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
+    probe.remove();
+    const shift = Math.round(line * window.devicePixelRatio) / window.devicePixelRatio - top - mark.dataset.baseline * scale * docked;
+    g = { left, top, width, height, dot: d, vw: document.documentElement.clientWidth, vh: window.innerHeight, docked, shift };
     if (picture) {
       const { transform, clipPath } = picture.frame.style;
       picture.frame.style.transform = picture.frame.style.clipPath = 'none';
@@ -44,7 +50,7 @@ export function createStage() {
     // Scrolling pushes the name up into the small line, exactly as fast as the page moves.
     const dock = Math.max(g.docked, 1 - now.dock * (1 + g.top / g.height));
     const still = !x && !y && k * dock === 1;
-    mover.style.transform = still ? '' : `translate(${x}px, ${y}px) scale(${k * dock})`;
+    mover.style.transform = still ? '' : `translate(${x}px, ${y + (g.shift * (1 - dock)) / (1 - g.docked)}px) scale(${k * dock})`;
     dot.style.visibility = now.land > 0 ? '' : 'hidden';
     dot.style.transform = now.land >= 1 ? '' : `translateY(${(now.land - 1) * (unit.height + (g.top / g.width) * W + 4)}px)`;
 
