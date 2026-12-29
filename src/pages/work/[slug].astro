@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Project from '../../sections/Project.astro';
+import Next from '../../sections/Next.astro';
+import { getProjects, getSite } from '../../lib/content';
+
+export function getStaticPaths() {
+  const projects = getProjects();
+  return projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: projects[(i + 1) % projects.length] } }));
+}
+const { project, next } = Astro.props;
+---
+<Base title={`${project.name}, ${getSite().name}`} description={project.text}>
+  <main><Project project={project} /></main>
+  <Next project={next} />
+</Base>

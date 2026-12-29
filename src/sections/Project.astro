@@ -1,0 +1,27 @@
+---
+// One project: the photo in colour, large, and the text beside it that stays in place while you scroll.
+import Photo from '../components/Photo.astro';
+const { project } = Astro.props;
+---
+<article class="project">
+  <div class="grid">
+    <div class="text project__text">
+      <h1 data-ink>{project.name}</h1>
+      <p data-ink>{project.text}</p>
+    </div>
+    <div class:list={['project__photo', project.wide && 'project__photo--wide']} data-photo="colour"><Photo name={project.image} alt={project.alt} sizes="(max-width: 767px) 100vw, 66vw" eager /></div>
+  </div>
+</article>
+<style is:global>
+  .project { padding-top: var(--strip-height); }
+  .project__text { grid-column: 1 / span 4; position: sticky; top: var(--strip-height); align-self: start; padding-inline-end: var(--gap-06); }
+  .project__text h1 { margin-block-end: var(--gap-04); }
+  .project__photo { grid-column: 5 / -1; position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+  .project__photo--wide { aspect-ratio: 3 / 2; }
+  .project__photo img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 767px) {
+    .project .grid { row-gap: var(--gap-06); }
+    .project__photo { grid-column: 1 / -1; order: -1; }
+    .project__text { grid-column: 1 / -1; position: static; padding-inline-end: 0; }
+  }
+</style>

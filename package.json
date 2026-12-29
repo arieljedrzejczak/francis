@@ -10,8 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "editor": "animejs-editor serve"
+    "preview": "astro preview"
   },
   "dependencies": {
     "animejs": "^5.1.0",

@@ -26,8 +26,8 @@ const { portrait, contact } = getHome();
   .closing { position: relative; z-index: 15; height: 100svh; background: var(--surface-1); color: var(--ink-1); }
   .js:not(.still) .closing { height: 280svh; }
   /* Two marks on the way down: where the text starts, and where the menu link "Contact" stops. */
-  .closing__cue, .closing__end { position: absolute; inset: auto 0 100svh; }
-  .js:not(.still) .closing__cue { bottom: 154svh; height: 50svh; }
+  .closing__cue { position: absolute; inset: 76svh 0 0; pointer-events: none; }
+  .closing__end { position: absolute; inset: auto 0 100svh; }
   .closing__screen { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--surface-1); }
   .closing__frame { display: none; position: absolute; inset: 0; }
   .js:not(.still) .closing__frame { display: block; }

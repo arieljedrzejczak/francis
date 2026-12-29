@@ -36,12 +36,13 @@ function createInk({ host, paint, hide }) {
     set progress(value) { progress = value; draw(); },
     redraw() { if (tool) draw(); },
     /** Reads the layout again, after a resize or a font change. */
-    layout() { if (tool) { tool.release(); tool = null; live.delete(ink); } draw(); },
+    layout() { close(); draw(); },
     destroy() { progress = 1; draw(); },
   };
+  const close = () => { if (tool) { tool.release(); tool = null; live.delete(ink); } };
   function draw() {
-    if (progress >= 1) { hide(false); if (tool) { tool.release(); tool = null; live.delete(ink); } return; }
-    if (progress <= 0 && !tool) { hide(true); return; }
+    // Before and after, there is nothing to draw: the letters are hidden, or they are simply there.
+    if (progress <= 0 || progress >= 1) { hide(progress <= 0); close(); return; }
     if (!tool) {
       tool = borrow();
       if (!tool) { hide(false); return; }
@@ -53,7 +54,7 @@ function createInk({ host, paint, hide }) {
       tool.use('ink', INK); tool.image(0, painted.letters.canvas); tool.image(1, painted.order.canvas);
       host.append(tool.canvas); hide(true);
     }
-    tool.draw({ image: 0, order: 1, size: [box.width, box.height], ratio: pixelRatio(), ...look, ...values, progress: Math.max(0, progress) });
+    tool.draw({ image: 0, order: 1, size: [box.width, box.height], ratio: pixelRatio(), ...look, ...values, progress });
   }
   return ink;
 }

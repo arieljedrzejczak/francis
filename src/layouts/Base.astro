@@ -8,10 +8,11 @@ const site = getSite();
 const mark = wordmark(site.name);
 // The height of the giant name is known before anything loads, so nothing on the page ever jumps.
 const nameSize = `--name-ratio: ${mark.width} / ${mark.height}; --name-height: calc((min(100vw, var(--page-max)) - 2 * var(--page-padding)) * ${(mark.height / mark.width).toFixed(5)})`;
-const { title = site.title, description = site.description, intro = false } = Astro.props;
+// `home` is the page with the giant name and the intro.
+const { title = site.title, description = site.description, home = false } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" class:list={[intro && 'has-intro']} style={nameSize}>
+<html lang="en" class:list={[home && 'has-intro']} style={nameSize}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,17 +28,24 @@ const { title = site.title, description = site.description, intro = false } = As
       (function (root) {
         root.classList.add('js');
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('still'); root.classList.remove('has-intro'); }
-        if (location.hash && location.hash !== '#timeline') root.classList.remove('has-intro');
+        if (location.hash) root.classList.remove('has-intro');
+        // No intro either for somebody who comes back from a project.
+        var visit = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (visit && visit.type === 'back_forward') root.classList.remove('has-intro');
+        try { if (sessionStorage.getItem('francis-inside')) { sessionStorage.removeItem('francis-inside'); root.classList.remove('has-intro'); } } catch (e) {}
+        // If the scripts never arrive, the page shows itself without them.
+        setTimeout(function () { if (!root.classList.contains('is-ready')) root.classList.remove('js', 'has-intro'); }, 8000);
       })(document.documentElement);
     </script>
   </head>
   <body>
-    <Header />
+    <Header giant={home} />
     <slot />
     <script>
       // One script, in this order: the editor has to be there before the first animation is created.
-      if (import.meta.env.DEV) await import('@animatorkit/editor');
+      const tools = import.meta.env.DEV ? await import('@animatorkit/editor') : null;
       await import('../scripts/main.js');
+      if (tools && document.querySelector('.has-intro')) tools.editor.select('Dot grows'); // opens the intro first
     </script>
   </body>
 </html>

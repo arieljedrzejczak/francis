@@ -53,7 +53,7 @@ export function createPhoto(box) {
     // At rest the real picture takes over; its own CSS filter keeps the same look.
     box.classList.toggle('is-colour', colour > 0.5);
     if (resting || !img.naturalWidth) { img.style.visibility = ''; close(); return; }
-    if (progress <= 0 && !tool) { img.style.visibility = 'hidden'; return; }
+    if (progress <= 0) { img.style.visibility = 'hidden'; close(); return; }
     const fresh = !tool;
     if (!tool && !open()) { img.style.visibility = ''; return; }
     tool.draw({ image: 0, ...frame, origin, ...values, progress, colour, restColour });

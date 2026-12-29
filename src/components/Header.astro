@@ -1,16 +1,21 @@
 ---
-// The giant name, and the one line of text below it. While you scroll, the name shrinks into that line.
+// Home: the giant name with one line of text below it. While you scroll, the name shrinks into that line.
+// Other pages start with the line already in place.
 import Wordmark from './Wordmark.astro';
 import { getSite } from '../lib/content';
+const { giant = false } = Astro.props;
 const site = getSite();
 ---
-<a class="name" href="/" aria-label={`${site.name}, home`} data-name>
-  <span class="name__mark" data-name-mark><Wordmark name={site.name} /></span>
-</a>
-<div class="name-space" data-name-space aria-hidden="true"></div>
+{giant && (
+  <a class="name" href="/" aria-label={`${site.name}, home`} data-name>
+    <span class="name__mark" data-name-mark><Wordmark name={site.name} /></span>
+  </a>
+  <div class="name-space" data-name-space aria-hidden="true"></div>
+)}
 <div class="strip" aria-hidden="true"></div>
-<header class="bar" data-bar>
+<header class:list={['bar', !giant && 'bar--top']} data-bar>
   <div class="grid">
+    {!giant && <a class="bar__home link" href="/">{site.name}</a>}
     <p class="bar__role" data-bar-item>{site.role}</p>
     <nav class="bar__menu" aria-label="Main">
       {site.menu.map((item) => <a class="link" href={item.href} data-bar-item>{item.label}</a>)}
@@ -28,21 +33,27 @@ const site = getSite();
   .name-space::before { content: ''; display: block; aspect-ratio: var(--name-ratio); }
 
   /* A strip of clean paper behind the line: the page slides under it. Only the last, black screen covers it. */
-  .strip { position: fixed; inset: 0 0 auto; z-index: 10; height: calc(2 * var(--page-padding) + 0.7 * var(--small-size)); background: var(--surface-1); }
+  .strip { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--strip-height); background: var(--surface-1); }
 
   /* The cap height of the small line sits exactly on the page margin once it sticks. */
   .bar { position: sticky; z-index: 20; padding-block: var(--gap-03) var(--gap-02); color: var(--ink-over); mix-blend-mode: difference; pointer-events: none; }
   .bar { top: calc(var(--page-padding) - 0.36 * var(--small-size) - var(--gap-03)); }
-  .bar .grid { align-items: baseline; }
+  .bar--top { position: fixed; inset-inline: 0; }
+  .bar .grid { position: relative; align-items: baseline; }
   .bar a, .bar p { pointer-events: auto; white-space: nowrap; }
+  .bar__home { grid-column: 1 / span 4; justify-self: start; }
   .bar__role { grid-column: 5 / span 4; }
   .bar__menu { grid-column: 9 / span 2; display: flex; gap: var(--gap-04); }
   .bar__mail { grid-column: 11 / span 2; justify-self: end; }
 
+  @media (max-width: 991px) {
+    .bar__menu { grid-column: 9 / -1; }
+    .bar__mail { display: none; }
+  }
   @media (max-width: 767px) {
     .bar .grid { display: flex; justify-content: space-between; }
+    .bar__home { position: absolute; inset-inline-start: var(--page-padding); }
     .bar__role { margin-inline-start: 4.25rem; }
     .bar__menu { gap: var(--gap-03); }
-    .bar__mail { display: none; }
   }
 </style>

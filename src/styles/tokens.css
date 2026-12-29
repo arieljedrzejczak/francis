@@ -52,6 +52,7 @@ html { font-size: calc(clamp(var(--size-min), 100vw, var(--size-max)) / var(--si
   --page-gap: var(--gap-03);
   --page-max: 2160px;
   --section: var(--gap-12);
+  --strip-height: calc(2 * var(--page-padding) + 0.7 * var(--small-size)); /* the line at the top of the page */
 }
 @media (max-width: 767px) { :root { --section: var(--gap-11); } }
 

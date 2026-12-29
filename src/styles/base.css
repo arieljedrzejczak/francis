@@ -44,8 +44,9 @@ body, .small { font-size: var(--small-size); line-height: var(--small-height); l
 [data-window] { transform-origin: 0 0; }
 
 /* Before the scripts are ready ------------------------------------------------ */
-.has-intro:not(.intro-ready) :is(.name, .bar, .hero__frame) { visibility: hidden; }
+.js.has-intro:not(.intro-ready) :is(.name, .bar, .hero__frame) { visibility: hidden; }
 .js:not(.still) :is([data-photo] img, [data-ink]):not(.is-ready *) { visibility: hidden; }
 /* Photos rest in black and white and turn to colour under the pointer. */
 [data-photo] img { filter: grayscale(var(--photo-rest)); }
-[data-photo].is-colour img { filter: none; }
+[data-photo].is-colour img, [data-photo="colour"] img { filter: none; }
+@media (hover: hover) { html:is(.still, :not(.js)) a:hover [data-photo] img { filter: none; } }
