@@ -29,7 +29,7 @@ if (!still) {
 }
 
 let resizing;
-window.addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { stage.measure(); closing?.measure(); }); });
+window.addEventListener('resize', () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { stage.measure(); closing?.measure(); closing?.layout(); }); });
 
 if (withIntro) {
   lenis?.stop();

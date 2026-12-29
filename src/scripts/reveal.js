@@ -26,7 +26,6 @@ export function revealAll() {
     edge: { to: 0.3, min: 0.01, max: 1, step: 0.01 },   // Hover: how soft that edge is.
   });
 
-
   document.querySelectorAll('[data-ink]').forEach((el) => {
     const ink = createTextInk(el);
     ink.progress = 0;

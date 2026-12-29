@@ -19,15 +19,14 @@ export function createIntro(stage, nameInk) {
     seed: { to: 3, min: 1, max: 40, step: 1 },          // Another number, another pattern.
   });
 
-
   const intro = createTimeline({ id: 'Hero intro', autoplay: false, defaults: { ease: 'linear' } });
   intro.add(stage, { id: 'Dot grows', grow: { from: 0, to: 1 }, duration: 600, ease: 'out(4)' }, 0);
   intro.add(stage, { id: 'Projects flick by', flick: { from: 0, to: 1 }, duration: 900, ease: 'linear' }, 0);
   intro.add(stage, { id: 'Camera pulls back', pull: { from: 0, to: 1 }, duration: 1500, ease: 'inOut(4)' }, 1000);
   intro.add(nameInk, { id: 'Letters develop', progress: { from: 0, to: 1 }, duration: 1500, ease: 'inOut(1.6)' }, 1350);
-  intro.add(stage, { id: 'Name rises', rise: { from: 0, to: 1 }, duration: 1250, ease: 'inOut(4)' }, 2950);
-  intro.add(stage, { id: 'Picture widens', wide: { from: 0, to: 1 }, duration: 1300, ease: 'inOut(4)' }, 2950);
-  intro.add(stage, { id: 'Picture grows', tall: { from: 0, to: 1 }, duration: 1300, ease: 'inOut(4)' }, 3100);
+  intro.add(stage, { id: 'Name rises', rise: { from: 0, to: 1 }, duration: 1250, ease: 'inOut(4)' }, 2900);
+  intro.add(stage, { id: 'Picture grows', tall: { from: 0, to: 1 }, duration: 1200, ease: 'inOut(4)' }, 2900);
+  intro.add(stage, { id: 'Picture widens', wide: { from: 0, to: 1 }, duration: 1300, ease: 'inOut(4)' }, 3100);
   intro.add('[data-bar-item]', { id: 'Line appears', opacity: { from: 0, to: 1 }, duration: 700, delay: stagger(60), ease: 'inOut(2)' }, 3900);
   intro.add(stage, { id: 'Dot lands', land: { from: 0, to: 1 }, duration: 550, ease: 'out(4)' }, 4150);
   intro.init();

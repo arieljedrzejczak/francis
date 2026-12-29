@@ -1,6 +1,7 @@
 // A picture that can be as small as the dot over an "i" and open from there to its full size.
 // `wide` and `tall` go from 0 (the dot) to 1 (the whole picture), so width and height can move at different times.
 const lerp = (a, b, t) => a + (b - a) * t;
+const SLIM = 1.7;
 
 export function createPictureWindow(frame) {
   const img = frame.querySelector('img'), focus = JSON.parse(frame.dataset.focus);
@@ -25,9 +26,12 @@ export function createPictureWindow(frame) {
     draw(dot, wide, tall) {
       if (wide >= 1 && tall >= 1) { frame.style.transform = frame.style.clipPath = ''; return; }
       const left = lerp(dot.x, 0, wide), right = lerp(dot.x + dot.width, W, wide);
-      const top = lerp(dot.y, 0, tall), bottom = lerp(dot.y + dot.height, H, tall);
+      let top = lerp(dot.y, 0, tall), bottom = lerp(dot.y + dot.height, H, tall);
       // Where the middle of the face is inside the opening.
-      const x = lerp(left, right, lerp(0.5, cx / W, wide)), y = lerp(top, bottom, lerp(0.5, cy / H, tall));
+      const fy = lerp(0.5, cy / H, tall), x = lerp(left, right, lerp(0.5, cx / W, wide)), y = lerp(top, bottom, fy);
+      // On a tall phone the opening would be a thin slot that cuts the face, so it never gets slimmer than a portrait.
+      const tallest = (right - left) * Math.max(SLIM, lerp(SLIM, H / W, wide));
+      if (bottom - top > tallest) { top = y - tallest * fy; bottom = top + tallest; }
       // As small as possible while the picture still fills the opening, plus a closer look at the face that fades out.
       const fit = Math.max((x - left) / cx, (right - x) / (W - cx), (y - top) / cy, (bottom - y) / (H - cy));
       const start = Math.max(dot.width / 2 / cx, dot.width / 2 / (W - cx), dot.height / 2 / cy, dot.height / 2 / (H - cy));

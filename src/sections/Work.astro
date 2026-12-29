@@ -14,7 +14,7 @@ const alone = narrow.length % 2 ? narrow.at(-1) : null; // on phones the last si
           <div class="card__photo" data-photo>
             <Photo name={project.image} alt={project.alt} sizes={project.wide ? '(max-width: 767px) 100vw, 66vw' : `(max-width: 767px) ${project === alone ? '100vw' : '50vw'}, 33vw`} />
           </div>
-          <p class="card__text"><span>{project.name}</span> <span class="quiet">{project.kind}</span></p>
+          <p class="card__text"><span>{project.name}</span><span class="quiet">{project.kind}</span></p>
         </a>
       </li>
     ))}
@@ -31,7 +31,7 @@ const alone = narrow.length % 2 ? narrow.at(-1) : null; // on phones the last si
   /* Next to a wide photo the narrow one takes its height. */
   .card--wide + .card:not(.card--wide) .card__photo, .card:not(.card--wide):has(+ .card--wide) .card__photo { aspect-ratio: auto; height: 100%; }
   .card__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .card__text { display: flex; justify-content: space-between; gap: var(--gap-03); }
+  .card__text { display: flex; flex-wrap: wrap; column-gap: var(--gap-02); }
   @media (max-width: 767px) {
     .work__grid { row-gap: var(--gap-07); }
     .card { grid-column: span 6; }

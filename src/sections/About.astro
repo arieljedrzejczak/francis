@@ -14,7 +14,7 @@ const { about } = getHome();
   .about .grid { grid-template-rows: 1fr auto; row-gap: var(--gap-09); }
   .about__photo { grid-column: 1 / span 4; grid-row: 1 / span 2; position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
   .about__photo img { width: 100%; height: 100%; object-fit: cover; }
-  .about__text { grid-column: 5 / -1; }
+  .about__text { grid-column: 5 / -1; align-self: start; }
   .about__note { grid-column: span 4; align-self: end; max-width: 26em; }
   @media (max-width: 767px) {
     .about .grid { row-gap: var(--gap-06); }

@@ -8,6 +8,7 @@ const site = getSite();
   <span class="name__mark" data-name-mark><Wordmark name={site.name} /></span>
 </a>
 <div class="name-space" data-name-space aria-hidden="true"></div>
+<div class="strip" aria-hidden="true"></div>
 <header class="bar" data-bar>
   <div class="grid">
     <p class="bar__role" data-bar-item>{site.role}</p>
@@ -25,6 +26,9 @@ const site = getSite();
   .js .name { position: fixed; }
   .name__mark { position: relative; display: block; transform-origin: 0 0; pointer-events: auto; }
   .name-space::before { content: ''; display: block; aspect-ratio: var(--name-ratio); }
+
+  /* A strip of clean paper behind the line: the page slides under it. Only the last, black screen covers it. */
+  .strip { position: fixed; inset: 0 0 auto; z-index: 10; height: calc(2 * var(--page-padding) + 0.7 * var(--small-size)); background: var(--surface-1); }
 
   /* The cap height of the small line sits exactly on the page margin once it sticks. */
   .bar { position: sticky; z-index: 20; padding-block: var(--gap-03) var(--gap-02); color: var(--ink-over); mix-blend-mode: difference; pointer-events: none; }

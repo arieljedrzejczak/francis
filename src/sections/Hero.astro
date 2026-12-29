@@ -8,7 +8,7 @@ const flicks = await Promise.all(getProjects().map((p) => getImage({ src: photo(
 ---
 <section class="hero" data-hero>
   <div class="hero__frame" data-window data-focus={JSON.stringify(portrait.focus)}>
-    <Photo name={portrait.image} alt={portrait.alt} sizes="100vw" eager />
+    <Photo name={portrait.image} alt={portrait.alt} sizes="(max-aspect-ratio: 1/1) 80vh, 100vw" eager />
   </div>
   <div class="hero__flicks" data-flicks aria-hidden="true">
     {flicks.map((f) => <img src={f.src} width="440" height="380" alt="" />)}
